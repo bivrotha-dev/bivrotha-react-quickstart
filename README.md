@@ -22,4 +22,4 @@ npm run dev            # http://localhost:5173
 | --- | --- |
 | `VITE_BIVROTHA_PROPERTY_KEY` | Public property key |
 
-The SDK is not on npm yet, so `package.json` installs it from GitHub (`github:bivrotha/bivrotha-js`). Switch to `"@bivrotha/sdk": "^0.1.0"` once published. `src/bivrotha-sdk.d.ts` holds types until the SDK ships its own.
+`src/bivrotha-sdk.d.ts` holds types until the SDK ships its own.
