@@ -20,6 +20,6 @@ npm run dev            # http://localhost:5173
 
 | Variable | Meaning |
 | --- | --- |
-| `VITE_BIVROTHA_PROPERTY_KEY` | Public property key |
+| `VITE_BIVROTHA_PROPERTY_KEY` | Public property key (`bvp_...`); a `bvk_` secret here is refused by the SDK |
 
 `src/bivrotha-sdk.d.ts` holds types until the SDK ships its own.
