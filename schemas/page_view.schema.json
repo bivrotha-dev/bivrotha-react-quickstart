@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "title": "page_view",
+  "properties": { "path": { "type": "string" } },
+  "required": ["path"]
+}

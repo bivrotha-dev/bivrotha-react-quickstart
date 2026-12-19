@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "title": "cta_clicked",
+  "properties": { "cta": { "type": "string" } },
+  "required": ["cta"]
+}

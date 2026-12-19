@@ -23,3 +23,7 @@ npm run dev            # http://localhost:5173
 | `VITE_BIVROTHA_PROPERTY_KEY` | Public property key |
 
 `src/bivrotha-sdk.d.ts` holds types until the SDK ships its own.
+
+## Build and lint checks
+
+`vite.config.ts` uses [`@bivrotha/vite`](https://bivrotha.com/docs/lint): the build fails on a `track()` call that is not in `schemas/` (the tracking plan), fails if a `bvk_` secret reaches the bundle, and writes `dist/bivrotha-csp.json` with the Content-Security-Policy directives this page needs. `npm run lint` runs [`@bivrotha/eslint-plugin`](https://bivrotha.com/docs/lint) with the same plan.
