@@ -1,0 +1,13 @@
+// bivrotha/known-event for Biome 2, the part that needs no tracking plan: the event name of a track()
+// call must be a string literal in snake_case, like the names of the plan. To also check the names
+// against your plan, generate the plan-aware plugin with the command that generates your types:
+//   bivrotha generate ./schemas --biome ./bivrotha-events.grit
+// and list both files in biome.json "plugins".
+language js
+
+`$fn($name, $...)` where {
+  $fn <: r"^(?:.*[.])?track$",
+  $name <: r"^[\x22\x27\x60][A-Za-z0-9_.:-]+[\x22\x27\x60]$",
+  $name <: not r"^[\x22\x27\x60][a-z][a-z0-9_]*[\x22\x27\x60]$",
+  register_diagnostic(span=$name, message="bivrotha/known-event: event names are snake_case (letters, digits and underscores, starting with a letter). Tracking plan names are, so the service would quarantine this one.", severity="error")
+}

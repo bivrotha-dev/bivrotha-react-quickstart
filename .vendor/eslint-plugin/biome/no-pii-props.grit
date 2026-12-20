@@ -1,0 +1,19 @@
+// bivrotha/no-pii-props for Biome 2: personal data in the properties of track() calls. Property
+// names (email, phone, phone_number, first_name, last_name, full_name, address, ip, ssn, dob, in any
+// case and with or without the separator) and string values that look like an email address.
+// Send contact fields once with identify(), where they are hashed. Biome cannot tell the browser SDK
+// from the server SDK: enable this plugin for your browser and mobile code only (an `overrides`
+// entry with `includes`), and edit the name list below to match the ESLint options `keys` / `allow`.
+language js
+
+JsPropertyObjectMember(name=$key, value=$value) as $member where {
+  $member <: within `$fn($_, $_)` where { $fn <: r"^(?:.*[.])?track$" },
+  or {
+    $key <: r"(?i)^[\x22\x27]?(?:email|phone|phone[_-]?number|first[_-]?name|last[_-]?name|full[_-]?name|address|ip|ssn|dob)[\x22\x27]?$" where {
+      register_diagnostic(span=$key, message="bivrotha/no-pii-props: this property looks like personal data. Send contact fields once with identify() (they are hashed there) and keep them out of track().", severity="error")
+    },
+    $value <: r"^[\x22\x27][^\s@\x22\x27]+@[^\s@\x22\x27]+[.][^\s@\x22\x27]+[\x22\x27]$" where {
+      register_diagnostic(span=$value, message="bivrotha/no-pii-props: this value looks like an email address. Send it once with identify() (it is hashed there) and keep it out of event properties.", severity="error")
+    }
+  }
+}

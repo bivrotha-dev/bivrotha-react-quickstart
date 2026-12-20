@@ -8,19 +8,20 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "generate": "bivrotha generate schemas --format ts-augment --out src"
+    "generate": "bivrotha generate schemas --format ts-augment --out src",
+    "preinstall": "npm --prefix .vendor/eslint-plugin install --no-audit --no-fund --legacy-peer-deps &&npm --prefix .vendor/eslint-plugin run build && npm --prefix .vendor/vite install --no-audit --no-fund --legacy-peer-deps &&npm --prefix .vendor/vite run build"
   },
   "dependencies": {
-    "@bivrotha/react": ">=0.4.0 <1",
-    "@bivrotha/sdk": ">=0.4.0 <1",
+    "@bivrotha/react": "github:bivrotha-dev/bivrotha-react#c988ed833ad611fc031d1f0817ef897354796130",
+    "@bivrotha/sdk": "github:bivrotha-dev/bivrotha-js#8e43d2ac8e7b442a0ade394c8d94623b107b9a83",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "^7"
   },
   "devDependencies": {
-    "@bivrotha/cli": ">=0.4.0 <1",
-    "@bivrotha/eslint-plugin": "^0.1.0",
-    "@bivrotha/vite": "^0.1.0",
+    "@bivrotha/cli": "github:bivrotha-dev/bivrotha-cli#e17158d1712014dca791a78effa3f8663103de74",
+    "@bivrotha/eslint-plugin": "file:.vendor/eslint-plugin",
+    "@bivrotha/vite": "file:.vendor/vite",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript-eslint/parser": "^8",

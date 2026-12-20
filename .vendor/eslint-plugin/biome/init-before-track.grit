@@ -1,0 +1,20 @@
+// bivrotha/init-before-track for Biome 2: a track() or identify() statement that comes before an
+// init() statement in the same block (the module, or one function body), in source order. Calls made
+// before init are dropped. Biome has no scope analysis, so this covers the same-file ordering case
+// only; the `entry` option of the ESLint rule has no counterpart. Any call named init counts as the
+// SDK's init.
+language js
+
+pattern init_follows() {
+  or {
+    `init($...);`,
+    $next where { $next <: before init_follows() }
+  }
+}
+
+`$fn($...)` as $call where {
+  $fn <: r"^(?:.*[.])?(?:track|identify)$",
+  $call <: within JsExpressionStatement() as $statement,
+  $statement <: before init_follows(),
+  register_diagnostic(span=$call, message="bivrotha/init-before-track: this call comes before init() in the same block. Calls made before init are dropped; move init() first.", severity="error")
+}

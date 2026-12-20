@@ -1,0 +1,53 @@
+{
+  "name": "@bivrotha/vite",
+  "version": "0.1.0",
+  "description": "Vite plugin for Bivrotha: loader snippet with SRI, CSP output, tracking-plan check and secret scan at build time",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bivrotha-dev/bivrotha-vite.git"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "biome ci .",
+    "test": "vitest run",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/index.js && tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "@bivrotha/sdk": "^0.4.1",
+    "vite": ">=5"
+  },
+  "devDependencies": {
+    "@bivrotha/sdk": "github:bivrotha-dev/bivrotha-js#8e43d2ac8e7b442a0ade394c8d94623b107b9a83",
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^24.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vite": "^7.0.0",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "bivrotha",
+    "vite",
+    "vite-plugin",
+    "csp",
+    "sri",
+    "analytics"
+  ]
+}
