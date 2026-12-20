@@ -7,15 +7,18 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "generate": "bivrotha generate schemas --format ts-augment --out src"
   },
-  "//": "switch to \"@bivrotha/sdk\": \"^0.1.0\" once published",
   "dependencies": {
-    "@bivrotha/sdk": "^0.1.0",
+    "@bivrotha/react": ">=0.4.0 <1",
+    "@bivrotha/sdk": ">=0.4.0 <1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-router-dom": "^7"
   },
   "devDependencies": {
+    "@bivrotha/cli": ">=0.4.0 <1",
     "@bivrotha/eslint-plugin": "^0.1.0",
     "@bivrotha/vite": "^0.1.0",
     "@types/react": "^19",

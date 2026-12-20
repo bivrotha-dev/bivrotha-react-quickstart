@@ -5,8 +5,9 @@ A Vite + React app that collects analytics with the Bivrotha browser SDK only af
 ## What it shows
 
 1. **Consent first.** `src/consent.ts` is the consent gate passed to `init`. The SDK is fail-closed: until it reports `granted`, nothing is stored or sent. Declining or withdrawing switches it off again.
-2. **Track.** `page_view` on load (buffered in memory until the banner is answered), `cta_clicked` on the button.
+2. **Track.** `page_view` on load and on every route change (`src/PageViews.tsx`, a `useLocation` effect with react-router), `cta_clicked` on the button; both wait in memory until the banner is answered.
 3. **Identify.** `identify({ accountId: "user_123" })`.
+4. **A provider and typed events.** `BivrothaProvider` from `@bivrotha/react` shares the instance with hooks; `npm run generate` writes `src/bivrotha-events.d.ts` from `schemas/`, so `track("page_vew", {})` does not compile.
 
 ## Run
 
@@ -21,8 +22,6 @@ npm run dev            # http://localhost:5173
 | Variable | Meaning |
 | --- | --- |
 | `VITE_BIVROTHA_PROPERTY_KEY` | Public property key (`bvp_...`); a `bvk_` secret here is refused by the SDK |
-
-`src/bivrotha-sdk.d.ts` holds types until the SDK ships its own.
 
 ## Build and lint checks
 
